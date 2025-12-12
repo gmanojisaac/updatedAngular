@@ -1,0 +1,9 @@
+.panel { border: 1px solid #334155; background: rgba(2,6,23,.6); border-radius: 14px; padding: 12px; }
+.title { font-size: 12px; font-weight: 700; color: #e5e7eb; margin-bottom: 8px; }
+.sub { font-weight: 500; color: #93c5fd; margin-left: 6px; }
+.viewport { height: 520px; width: 100%; border: 1px solid #1f2937; border-radius: 12px; background: rgba(15,23,42,.6); }
+.row { display: grid; grid-template-columns: 90px 200px 70px 90px 140px 1fr; gap: 10px; padding: 6px 10px; border-bottom: 1px solid rgba(148,163,184,.12); color: #e5e7eb; font-size: 12px; }
+.row.head { position: sticky; top: 0; background: rgba(2,6,23,.9); z-index: 2; font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+.details { color: #cbd5e1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn { color: #e5e7eb; border-color: #64748b; }

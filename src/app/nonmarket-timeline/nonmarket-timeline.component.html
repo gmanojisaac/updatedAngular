@@ -1,0 +1,36 @@
+<div class="grid grid-cols-1 lg:grid-cols-[340px,1fr] gap-4">
+  <div class="panel">
+    <div class="title flex items-center justify-between">
+      <span>Non-Market Time (24h)</span>
+      <span class="space-x-2">
+        <button mat-stroked-button class="btn" (click)="seed()">Seed Test Logs</button>
+        <button mat-stroked-button class="btn" (click)="clear()">Clear</button>
+      </span>
+    </div>
+    <app-time-navigator mode="nonmarket" (selectTime)="onPick($event)"></app-time-navigator>
+  </div>
+
+  <div class="panel">
+    <div class="title">
+      Logs <span class="sub">(Hour {{ selected.hour }})</span>
+    </div>
+
+    <cdk-virtual-scroll-viewport itemSize="34" class="viewport">
+      <div class="row head">
+        <div>Time</div><div>Symbol</div><div>Src</div><div>Mode</div><div>Event</div><div>Details</div>
+      </div>
+
+      <div
+        class="row"
+        *cdkVirtualFor="let r of (filtered$ | async) ?? []"
+      >
+        <div class="mono">{{ fmtTime(r.ts) }}</div>
+        <div class="mono">{{ r.symbol }}</div>
+        <div>{{ r.source }}</div>
+        <div>{{ r.minuteMode ?? '—' }}</div>
+        <div class="mono">{{ r.event }}</div>
+        <div class="details">{{ r.details ?? '' }}</div>
+      </div>
+    </cdk-virtual-scroll-viewport>
+  </div>
+</div>

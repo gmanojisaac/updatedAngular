@@ -1,0 +1,75 @@
+<div class="min-h-screen bg-slate-900 text-slate-100 flex justify-center p-6">
+  <div class="w-full max-w-6xl bg-slate-800/80 border border-slate-700 rounded-2xl shadow-xl p-6">
+    <div class="mb-4 flex items-center justify-between">
+      <div>
+        <div class="inline-flex items-center gap-2">
+          <span class="h-6 w-1.5 rounded-full bg-blue-500"></span>
+          <h1 class="text-xl font-semibold tracking-tight">FSM Trading Control Center</h1>
+        </div>
+        <p class="mt-1 text-xs text-slate-300">
+          Master data, market-hour FSM, and non-market testing (fake signals & LTP).
+        </p>
+      </div>
+    </div>
+
+    <mat-horizontal-stepper [linear]="false" class="bg-transparent text-slate-100">
+      <!-- Step 1: Master & Instruments -->
+      <mat-step label="Master & Instruments">
+        <div class="mt-4 space-y-4">
+          <h2 class="text-sm font-semibold text-slate-100">Instruments (6 legs)</h2>
+
+          <div class="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+            <table mat-table [dataSource]="(instruments$ | async) ?? []" class="w-full text-xs">
+              <ng-container matColumnDef="symbol">
+                <th mat-header-cell *matHeaderCellDef>Symbol</th>
+                <td mat-cell *matCellDef="let row">{{ row.symbol }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="exchange">
+                <th mat-header-cell *matHeaderCellDef>Exch</th>
+                <td mat-cell *matCellDef="let row">{{ row.exchange }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="tradingsymbol">
+                <th mat-header-cell *matHeaderCellDef>TradingSymbol</th>
+                <td mat-cell *matCellDef="let row">{{ row.tradingsymbol }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="lot">
+                <th mat-header-cell *matHeaderCellDef>Lot</th>
+                <td mat-cell *matCellDef="let row">{{ row.lot }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="token">
+                <th mat-header-cell *matHeaderCellDef>Token</th>
+                <td mat-cell *matCellDef="let row">{{ row.token }}</td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            </table>
+          </div>
+
+          <p class="text-[11px] text-slate-400">
+            These will eventually come from your Node server INSTRUMENTS config.
+          </p>
+        </div>
+      </mat-step>
+
+      <!-- Step 2: Market Hours FSM (placeholder for now) -->
+<mat-step label="Market Hours FSM">
+  <div class="step-body">
+    <app-market-timeline></app-market-timeline>
+  </div>
+</mat-step>
+
+<mat-step label="Non-Market Test">
+  <div class="step-body">
+    <!-- existing fake test UI -->
+    <app-nonmarket-timeline></app-nonmarket-timeline>
+  </div>
+</mat-step>
+
+    </mat-horizontal-stepper>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+/* Required for stepper content visibility */
+.step-body {
+  min-height: 70vh;
+  display: block;
+}
